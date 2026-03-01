@@ -875,31 +875,82 @@ export class Gold implements GoldMath {
     public get totalCopper() { return this.isNegative ? this._rawCopper.ceil() : this._rawCopper.floor(); }
 
     /**
-     * Returns only the segmented amount of gold as an absolute, floored integer number.
+     * Returns only the segmented amount of gold as an integer number.
      * 
      * @note Use {@link isNegative} to check if this {@link Gold} value is negative.
      */
     public get gold() {
-        return this._rawCopper.abs().div(COPPER_PER_GOLD).floor().toNumber();
+        return this._rawCopper.trunc()
+            .div(COPPER_PER_GOLD)
+            .trunc()
+            .toNumber();
     }
 
     /**
-     * Returns only the segmented amount of silver as an absolute, floored integer number between 0-99.
+     * Returns only the segmented amount of silver as an integer number between 0-99.
      * 
      * @note Use {@link isNegative} to check if this {@link Gold} value is negative.
      */
     public get silver() {
-        return this._rawCopper.abs().mod(COPPER_PER_GOLD).div(COPPER_PER_SILVER).floor().toNumber();
+        return this._rawCopper.trunc()
+            .mod(COPPER_PER_GOLD)
+            .div(COPPER_PER_SILVER)
+            .trunc()
+            .toNumber();
     }
 
     /**
-     * Returns only the segmented amount of copper as an absolute, floored integer number between 0-99.
+     * Returns only the segmented amount of copper as an integer number between 0-99.
      * 
      * @note Use {@link isNegative} to check if this {@link Gold} value is negative.
      */
     public get copper() {
-        return this._rawCopper.abs().mod(COPPER_PER_SILVER).floor().toNumber();
+        return this._rawCopper.trunc()
+            .mod(COPPER_PER_SILVER)
+            .toNumber();
     }
+
+    /**
+     * Returns only the segmented amount of gold as an absolute, integer number.
+     * 
+     * @note Use {@link isNegative} to check if this {@link Gold} value is negative.
+     */
+    public get absGold() {
+        return this._rawCopper.trunc()
+            .div(COPPER_PER_GOLD)
+            .trunc()
+            .abs()
+            .toNumber();
+    }
+
+    /**
+     * Returns only the segmented amount of silver as an absolute, integer number between 0-99.
+     * 
+     * @note Use {@link isNegative} to check if this {@link Gold} value is negative.
+     */
+    public get absSilver() {
+        return this._rawCopper.trunc()
+            .mod(COPPER_PER_GOLD)
+            .div(COPPER_PER_SILVER)
+            .trunc()
+            .abs()
+            .toNumber();
+    }
+
+    /**
+     * Returns only the segmented amount of copper as an absolute, integer number between 0-99.
+     * 
+     * @note Use {@link isNegative} to check if this {@link Gold} value is negative.
+     */
+    public get absCopper() {
+        return this._rawCopper.trunc()
+            .mod(COPPER_PER_SILVER)
+            .abs()
+            .toNumber();
+    }
+
+
+
     /**
      * Get a **JavaScript** [`BigInt`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt) representation of the total copper held by this {@link Gold} value.  
      * The total amount of copper is truncated, removing any amount of fractional copper.

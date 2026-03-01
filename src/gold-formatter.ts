@@ -62,7 +62,7 @@ export class GoldFormatter<SourceType extends GoldFormatterSourceType> {
     public format(gold: Gold) {
         switch (this.sourceType as GoldFormatterSourceType) {
             case GoldFormatterSourceType.GOLD_INSTANCE: return (this as GoldFormatter<GoldFormatterSourceType.GOLD_INSTANCE>).formatter(gold);
-            case GoldFormatterSourceType.SEGMENTS: return (this as GoldFormatter<GoldFormatterSourceType.SEGMENTS>).formatter(gold.isNegative, gold.gold, gold.silver, gold.copper);
+            case GoldFormatterSourceType.SEGMENTS: return (this as GoldFormatter<GoldFormatterSourceType.SEGMENTS>).formatter(gold.isNegative, gold.absGold, gold.absSilver, gold.absCopper);
         }
     }
 
